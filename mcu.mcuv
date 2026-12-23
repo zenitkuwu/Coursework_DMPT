@@ -1,0 +1,295 @@
+{
+  "format": "mcuviewer-project",
+  "schema_version": 3,
+  "app_version": "1.4.0",
+  "id": "03a74834-f7b1-4dd0-85a1-6cab92fdec2a",
+  "elf": {
+    "path": "build/stm32f429_auto_door.elf"
+  },
+  "viewer": {
+    "viewport_width_ms": 10000.0
+  },
+  "trace": {
+    "channels": [
+      {
+        "name": "CH0"
+      },
+      {
+        "name": "CH1"
+      },
+      {
+        "name": "CH2"
+      },
+      {
+        "name": "CH3"
+      },
+      {
+        "name": "CH4"
+      },
+      {
+        "name": "CH5"
+      },
+      {
+        "name": "CH6"
+      },
+      {
+        "name": "CH7"
+      },
+      {
+        "name": "CH8"
+      },
+      {
+        "name": "CH9"
+      }
+    ]
+  },
+  "machine": {
+    "viewer_probe_serial": "066BFF525154887767043750"
+  },
+  "variables": [
+    {
+      "name": "adc_raw_value",
+      "address": "0x20000062",
+      "type": "u16",
+      "color": "#A4840480"
+    },
+    {
+      "name": "adc_value",
+      "address": "0x20000060",
+      "type": "u16",
+      "color": "#68B4C419"
+    },
+    {
+      "name": "door_current_angle",
+      "address": "0x20000047",
+      "type": "u8",
+      "color": "#616F14DA"
+    },
+    {
+      "name": "door_enabled",
+      "address": "0x20000004",
+      "type": "u8",
+      "color": "#EBAF3F75"
+    },
+    {
+      "name": "door_mode",
+      "address": "0x20000045",
+      "type": "u8",
+      "color": "#829FA201",
+      "interpretation": "enum",
+      "value_to_write": 1.0
+    },
+    {
+      "name": "door_open_time",
+      "address": "0x20000048",
+      "type": "u32",
+      "color": "#A55886BB"
+    },
+    {
+      "name": "door_pir_state",
+      "address": "0x20000044",
+      "type": "u8",
+      "color": "#1E410407"
+    },
+    {
+      "name": "door_target_angle",
+      "address": "0x20000046",
+      "type": "u8",
+      "color": "#176CD21D"
+    },
+    {
+      "name": "servo_pulse_us",
+      "address": "0x20000068",
+      "type": "u16",
+      "color": "#AD2CC40E"
+    },
+    {
+      "name": "settings.energy_hold_time",
+      "address": "0x2000005C",
+      "type": "u16",
+      "color": "#E2AE1316"
+    },
+    {
+      "name": "settings.hold_time",
+      "address": "0x2000005A",
+      "type": "u16",
+      "color": "#9D504122"
+    },
+    {
+      "name": "settings.open_angle",
+      "address": "0x2000005E",
+      "type": "u8",
+      "color": "#A67833BE"
+    },
+    {
+      "name": "settings.selected_setting",
+      "address": "0x2000005F",
+      "type": "u8",
+      "color": "#69026FFD",
+      "interpretation": "enum"
+    },
+    {
+      "name": "settings.speed_index",
+      "address": "0x20000058",
+      "type": "u8",
+      "color": "#E487D0CD",
+      "interpretation": "enum"
+    },
+    {
+      "name": "settings_menu",
+      "address": "0x20000054",
+      "type": "u8",
+      "color": "#20B3F662",
+      "interpretation": "enum"
+    },
+    {
+      "name": "settings_mode",
+      "address": "0x20000055",
+      "type": "u8",
+      "color": "#86AEB822"
+    }
+  ],
+  "groups": [
+    {
+      "name": "new sampling group",
+      "plots": [
+        {
+          "name": "new plot",
+          "y_axis": {
+            "autofit_on_start": false,
+            "limits_enabled": true,
+            "max": 190.0
+          },
+          "series": [
+            {
+              "variable": "door_current_angle"
+            },
+            {
+              "variable": "door_target_angle"
+            }
+          ]
+        },
+        {
+          "name": "new plot0",
+          "y_axis": {
+            "autofit_on_start": false,
+            "limits_enabled": true,
+            "min": 4000.0
+          },
+          "series": [
+            {
+              "variable": "adc_raw_value"
+            },
+            {
+              "variable": "adc_value"
+            }
+          ]
+        },
+        {
+          "name": "new plot1",
+          "type": "table",
+          "series": [
+            {
+              "variable": "door_enabled"
+            },
+            {
+              "variable": "door_mode"
+            },
+            {
+              "variable": "door_open_time"
+            },
+            {
+              "variable": "door_pir_state"
+            },
+            {
+              "variable": "settings.energy_hold_time"
+            },
+            {
+              "variable": "settings.hold_time"
+            },
+            {
+              "variable": "settings.open_angle"
+            },
+            {
+              "variable": "settings.selected_setting"
+            },
+            {
+              "variable": "settings.speed_index"
+            },
+            {
+              "variable": "settings_menu"
+            },
+            {
+              "variable": "settings_mode"
+            }
+          ]
+        },
+        {
+          "name": "new plot2",
+          "y_axis": {
+            "limits_enabled": true,
+            "min": 2500.0
+          },
+          "series": [
+            {
+              "variable": "door_open_time"
+            },
+            {
+              "variable": "servo_pulse_us"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "new sampling group0",
+      "plots": [
+        {
+          "name": "new plot0",
+          "type": "table"
+        },
+        {
+          "name": "new plot1",
+          "series": [
+            {
+              "variable": "door_pir_state"
+            }
+          ]
+        },
+        {
+          "name": "new plot2",
+          "y_axis": {
+            "autofit_viewport": true
+          },
+          "series": [
+            {
+              "variable": "door_current_angle"
+            },
+            {
+              "variable": "door_target_angle"
+            }
+          ]
+        },
+        {
+          "name": "new plot3",
+          "y_axis": {
+            "autofit_viewport": true
+          },
+          "series": [
+            {
+              "variable": "door_open_time"
+            }
+          ]
+        },
+        {
+          "name": "new plot4",
+          "series": [
+            {
+              "variable": "servo_pulse_us"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
